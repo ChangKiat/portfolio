@@ -16,7 +16,7 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'experience', 'projects', 'interests', 'contact'];
+      const sections = ['home', 'about', 'skills', 'experience', 'certifications', 'projects', 'interests', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -37,12 +37,11 @@ const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-200 overflow-x-hidden">
+    <div className="min-h-screen bg-[var(--bg)] text-[var(--text)] overflow-x-hidden">
       {/* Background decoration */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-blue-500/10 blur-[120px] rounded-full"></div>
-        <div className="absolute top-[40%] -right-[10%] w-[35%] h-[35%] bg-purple-500/10 blur-[120px] rounded-full"></div>
-        <div className="absolute bottom-0 left-[20%] w-[30%] h-[30%] bg-indigo-500/5 blur-[120px] rounded-full"></div>
+        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-[var(--accent)]/10 blur-[120px] rounded-full"></div>
+        <div className="absolute top-[45%] -right-[8%] w-[30%] h-[30%] bg-[var(--accent)]/[0.06] blur-[100px] rounded-full"></div>
       </div>
 
       <Navbar activeSection={activeSection} />
@@ -58,8 +57,8 @@ const App: React.FC = () => {
         <Contact />
       </main>
 
-      <footer className="py-12 text-center text-slate-500 border-t border-slate-900 mt-20">
-        <p>© {new Date().getFullYear()} Alex. Built with React & Gemini AI.</p>
+      <footer className="py-12 text-center text-[var(--muted)] border-t border-slate-900 mt-20">
+        <p>© {new Date().getFullYear()} Chang Kiat. Built with React & Gemini AI.</p>
       </footer>
 
       {/* Persistent AI Assistant */}

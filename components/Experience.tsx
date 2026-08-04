@@ -76,34 +76,34 @@ const Experience: React.FC = () => {
     <section id="experience" className="py-24">
       <div className="mb-16">
         <h2 className="text-3xl font-bold mb-4 gradient-text">Career Path</h2>
-        <p className="text-slate-400 max-w-2xl">A timeline of my professional journey and key milestones at world-class companies.</p>
+        <p className="text-[var(--muted)] max-w-2xl">A timeline of my professional journey building and modernizing enterprise systems.</p>
       </div>
 
-      <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-blue-500 before:via-purple-500 before:to-transparent">
+      <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-[var(--accent)] before:via-[var(--accent-dim)] before:to-transparent">
         {experiences.map((exp, index) => (
           <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
             {/* Icon/Dot */}
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-slate-900 text-blue-400 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-500 z-10">
+            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-[var(--surface)] text-[var(--accent)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] group-hover:border-[var(--accent)] z-10">
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 00-1-1H6zm3 3V3h2v2H9zM4 6h12v10H4V6z" clipRule="evenodd" />
               </svg>
             </div>
             {/* Card */}
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass p-6 rounded-2xl shadow-xl hover:border-blue-500/50 transition-all duration-300">
+            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass p-6 rounded-2xl shadow-xl hover:border-[var(--accent)]/40 transition-all duration-300">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                 <div>
                   <h3 className="text-xl font-bold text-slate-100">{exp.role}</h3>
-                  <p className="text-blue-400 font-medium">{exp.company}</p>
+                  <p className="text-[var(--accent)] font-medium">{exp.company}</p>
                 </div>
-                <time className="text-sm font-mono text-slate-500 bg-slate-900/50 px-3 py-1 rounded-full border border-slate-800">
+                <time className="text-sm font-mono text-slate-500 bg-[var(--bg)]/50 px-3 py-1 rounded-full border border-slate-800">
                   {exp.period}
                 </time>
               </div>
-              <p className="text-slate-400 text-sm mb-4 leading-relaxed">{exp.description}</p>
+              <p className="text-[var(--muted)] text-sm mb-4 leading-relaxed">{exp.description}</p>
               <ul className="space-y-2">
                 {exp.achievements.map((ach, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-slate-400">
-                    <span className="text-blue-500 mt-1">▹</span>
+                  <li key={i} className="flex items-start gap-2 text-xs text-[var(--muted)]">
+                    <span className="text-[var(--accent)] mt-1">▹</span>
                     <span>{ach}</span>
                   </li>
                 ))}

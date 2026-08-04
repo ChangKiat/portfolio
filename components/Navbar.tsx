@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface NavbarProps {
@@ -22,8 +21,8 @@ const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className={`transition-colors duration-200 hover:text-blue-400 whitespace-nowrap uppercase tracking-wider ${
-                activeSection === item.id ? 'text-blue-400' : 'text-slate-400'
+              className={`transition-colors duration-200 hover:text-[var(--accent)] whitespace-nowrap uppercase tracking-wider ${
+                activeSection === item.id ? 'text-[var(--accent)]' : 'text-[var(--muted)]'
               }`}
             >
               {item.name}

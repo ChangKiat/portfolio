@@ -1,29 +1,48 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CK Portfolio</title>
+    <title>Chang Kiat — Senior Software Engineer</title>
+    <meta name="description" content="Portfolio of Chang Kiat, a Senior Software Engineer with 8+ years building enterprise systems in Java, Go, React, and AWS. Includes a Gemini-powered AI assistant." />
+    <meta property="og:title" content="Chang Kiat — Senior Software Engineer" />
+    <meta property="og:description" content="8+ years building and modernizing enterprise systems — Java, Go, React, AWS, and Generative AI." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Chang Kiat — Senior Software Engineer" />
+    <meta name="twitter:description" content="Portfolio of Chang Kiat — Senior Software Engineer. Java, Go, React, AWS, and Gemini AI." />
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+      :root {
+        --bg: #0b0f14;
+        --surface: #121820;
+        --text: #e8eef4;
+        --muted: #8b9aab;
+        --accent: #3dd6c6;
+        --accent-hover: #5ee0d2;
+        --accent-dim: #2a9d90;
+      }
       body {
-        font-family: 'Inter', sans-serif;
-        background-color: #0f172a;
-        color: #f8fafc;
+        font-family: 'Instrument Sans', sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+      }
+      .font-mono, pre, code {
+        font-family: 'IBM Plex Mono', monospace;
       }
       .glass {
-        background: rgba(30, 41, 59, 0.7);
+        background: rgba(18, 24, 32, 0.75);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(61, 214, 198, 0.08);
       }
       .gradient-text {
-        background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+        background: linear-gradient(135deg, #3dd6c6 0%, #7ee8dc 55%, #a8f0e8 100%);
         -webkit-background-clip: text;
+        background-clip: text;
         -webkit-text-fill-color: transparent;
       }
       .animate-float {
@@ -33,22 +52,17 @@
         0%, 100% { transform: translateY(0px); }
         50% { transform: translateY(-20px); }
       }
+      .ken-burns {
+        animation: kenBurns 4s ease-out forwards;
+      }
+      @keyframes kenBurns {
+        from { transform: scale(1); }
+        to { transform: scale(1.08); }
+      }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "react": "https://esm.sh/react@^19.2.3",
-    "@google/genai": "https://esm.sh/@google/genai@^1.35.0",
-    "recharts": "https://esm.sh/recharts@^3.6.0"
-  }
-}
-</script>
-<link rel="stylesheet" href="/index.css">
-</head>
+  </head>
   <body>
     <div id="root"></div>
-  <script type="module" src="/index.tsx"></script>
-</body>
+    <script type="module" src="/index.tsx"></script>
+  </body>
 </html>

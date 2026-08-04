@@ -36,10 +36,15 @@ export interface Certification {
   verifyUrl?: string;
 }
 
+export interface InterestImage {
+  url: string;
+  caption?: string;
+}
+
 export interface Interest {
   title: string;
   description: string;
   icon: string;
-  imageUrls?: string[];
+  images?: InterestImage[];
   youtubeId?: string;
 }
