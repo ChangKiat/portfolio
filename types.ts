@@ -41,6 +41,17 @@ export interface InterestImage {
   caption?: string;
 }
 
+export type AdventureKind = 'travel' | 'sport';
+
+export interface AdventurePin {
+  id: string;
+  lat: number;
+  lng: number;
+  caption: string;
+  url: string;
+  kind: AdventureKind;
+}
+
 export interface Interest {
   title: string;
   description: string;

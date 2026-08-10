@@ -2,35 +2,14 @@ import React, { useState } from 'react';
 import { Interest, InterestImage } from '../types';
 import InterestCarousel from './InterestCarousel';
 import ImageLightbox from './ImageLightbox';
+import AdventuresMap, { ADVENTURE_PINS } from './AdventuresMap';
 
 const interests: Interest[] = [
-  {
-    title: 'Travel',
-    description: 'Exploring the unknown. From the bustling streets of Tokyo to the quiet fjords of Norway.',
-    icon: 'M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z M15 11a3 3 0 11-6 0 3 3 0 016 0z',
-    images: [
-      { url: '/images/china.jpg', caption: 'China' },
-      { url: '/images/poland.jpg', caption: 'Poland' },
-      { url: '/images/newzeland.jpg', caption: 'New Zealand' },
-      { url: '/images/my.jpg', caption: 'Malaysia' },
-    ],
-  },
   {
     title: 'Music',
     description: 'The soundtrack to my code. My favorite Lo-fi and Jazz beats to keep the flow state going.',
     icon: 'M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3',
     youtubeId: 'jfKfPfyJRdk',
-  },
-  {
-    title: 'Sport',
-    description: 'Climbing and swimming. Pushing physical limits helps maintain mental clarity.',
-    icon: 'M13 10V3L4 14h7v7l9-11h-7z',
-    images: [
-      { url: '/images/genting.jpeg', caption: 'Genting' },
-      { url: '/images/snowMoutain.jpg', caption: 'Snow mountain' },
-      { url: '/images/ranjani.jpeg', caption: 'Ranjani' },
-      { url: '/images/kk.jpeg', caption: 'Kota Kinabalu' },
-    ],
   },
   {
     title: 'Handmade',
@@ -43,6 +22,11 @@ const interests: Interest[] = [
   },
 ];
 
+const adventureGallery: InterestImage[] = ADVENTURE_PINS.map((pin) => ({
+  url: pin.url,
+  caption: pin.caption,
+}));
+
 const Interests: React.FC = () => {
   const [lightbox, setLightbox] = useState<{ images: InterestImage[]; index: number; title: string } | null>(null);
 
@@ -54,6 +38,12 @@ const Interests: React.FC = () => {
           Life is more than just logic. Here's what keeps me inspired and balanced when I'm away from the keyboard.
         </p>
       </div>
+
+      <AdventuresMap
+        onOpenLightbox={(index) =>
+          setLightbox({ images: adventureGallery, index, title: 'Adventures' })
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         {interests.map((item, i) => (
