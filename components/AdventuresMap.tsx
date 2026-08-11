@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { AdventureKind, AdventurePin } from '../types';
@@ -44,20 +44,46 @@ const createPinIcon = (kind: AdventureKind) =>
     `,
   });
 
-const FitBounds: React.FC<{ pins: AdventurePin[] }> = ({ pins }) => {
+const FitBounds: React.FC<{ pins: AdventurePin[]; enabled: boolean }> = ({ pins, enabled }) => {
   const map = useMap();
 
   useEffect(() => {
-    if (!pins.length) return;
+    if (!enabled || !pins.length) return;
     const bounds = L.latLngBounds(pins.map((p) => [p.lat, p.lng] as [number, number]));
     map.fitBounds(bounds, { padding: [48, 48], maxZoom: 5 });
-  }, [map, pins]);
+  }, [map, pins, enabled]);
+
+  return null;
+};
+
+const FlyToPin: React.FC<{
+  pin: AdventurePin | null;
+  requestId: number;
+  markerRefs: React.MutableRefObject<Record<string, L.Marker | null>>;
+}> = ({ pin, requestId, markerRefs }) => {
+  const map = useMap();
+
+  useEffect(() => {
+    if (!pin || requestId === 0) return;
+    map.flyTo([pin.lat, pin.lng], 6, { duration: 1.15 });
+    const open = () => markerRefs.current[pin.id]?.openPopup();
+    map.once('moveend', open);
+    const fallback = window.setTimeout(open, 1200);
+    return () => {
+      map.off('moveend', open);
+      window.clearTimeout(fallback);
+    };
+  }, [map, pin, requestId, markerRefs]);
 
   return null;
 };
 
 const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
   const [filter, setFilter] = useState<Filter>('all');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [flyRequest, setFlyRequest] = useState<{ pin: AdventurePin; id: number } | null>(null);
+  const markerRefs = useRef<Record<string, L.Marker | null>>({});
+  const flyCount = useRef(0);
 
   const visiblePins = useMemo(
     () => (filter === 'all' ? ADVENTURE_PINS : ADVENTURE_PINS.filter((p) => p.kind === filter)),
@@ -70,16 +96,29 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
     { id: 'sport', label: 'Sport' },
   ];
 
+  const selectPin = (pin: AdventurePin) => {
+    setSelectedId(pin.id);
+    flyCount.current += 1;
+    setFlyRequest({ pin, id: flyCount.current });
+  };
+
+  useEffect(() => {
+    if (selectedId && !visiblePins.some((p) => p.id === selectedId)) {
+      setSelectedId(null);
+    }
+  }, [visiblePins, selectedId]);
+
+  useEffect(() => {
+    setFlyRequest(null);
+  }, [filter]);
+
   return (
-    <div className="mb-12">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-6">
-        <div>
-          <h3 className="text-2xl font-bold gradient-text mb-2">Adventures</h3>
-          <p className="text-[var(--muted)] text-sm md:text-base max-w-xl">
-            Travel and sport on one map — click a pin to see the photo from that place.
-          </p>
-        </div>
-        <div className="flex gap-2">
+    <div className="mb-14">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-4">
+        <p className="text-[var(--muted)] text-sm md:text-base max-w-xl">
+          Places I've traveled and climbed — tap a pin or place name.
+        </p>
+        <div className="flex gap-2 shrink-0">
           {filters.map((f) => (
             <button
               key={f.id}
@@ -97,7 +136,7 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
         </div>
       </div>
 
-      <div className="glass rounded-3xl overflow-hidden border border-slate-800 shadow-xl h-[420px] md:h-[480px] relative z-0">
+      <div className="glass rounded-3xl overflow-hidden border border-slate-800 shadow-xl h-[420px] md:h-[500px] relative z-0">
         <MapContainer
           center={[20, 100]}
           zoom={3}
@@ -109,7 +148,12 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
             url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
           />
-          <FitBounds pins={visiblePins} />
+          <FitBounds pins={visiblePins} enabled={!flyRequest} />
+          <FlyToPin
+            pin={flyRequest?.pin ?? null}
+            requestId={flyRequest?.id ?? 0}
+            markerRefs={markerRefs}
+          />
           {visiblePins.map((pin) => {
             const galleryIndex = ADVENTURE_PINS.findIndex((p) => p.id === pin.id);
             return (
@@ -117,6 +161,12 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
                 key={pin.id}
                 position={[pin.lat, pin.lng]}
                 icon={createPinIcon(pin.kind)}
+                ref={(ref) => {
+                  markerRefs.current[pin.id] = ref;
+                }}
+                eventHandlers={{
+                  click: () => setSelectedId(pin.id),
+                }}
               >
                 <Popup>
                   <div className="adventure-popup" style={{ minWidth: 180 }}>
@@ -158,6 +208,27 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
         </MapContainer>
       </div>
 
+      <div className="mt-4 flex gap-2 overflow-x-auto pb-1 destination-chips">
+        {visiblePins.map((pin) => (
+          <button
+            key={pin.id}
+            type="button"
+            onClick={() => selectPin(pin)}
+            className={`shrink-0 px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide transition-colors border ${
+              selectedId === pin.id
+                ? 'bg-[var(--accent)] text-[var(--bg)] border-[var(--accent)]'
+                : 'glass text-[var(--muted)] border-transparent hover:text-[var(--accent)] hover:border-[var(--accent)]/30'
+            }`}
+          >
+            <span
+              className="inline-block w-1.5 h-1.5 rounded-full mr-2 align-middle"
+              style={{ background: pin.kind === 'travel' ? '#3dd6c6' : '#f59e0b' }}
+            />
+            {pin.caption}
+          </button>
+        ))}
+      </div>
+
       <style>{`
         .leaflet-container {
           background: #0b0f14;
@@ -185,6 +256,17 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
         }
         .leaflet-control-attribution a {
           color: #3dd6c6 !important;
+        }
+        .destination-chips {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(61, 214, 198, 0.35) transparent;
+        }
+        .destination-chips::-webkit-scrollbar {
+          height: 4px;
+        }
+        .destination-chips::-webkit-scrollbar-thumb {
+          background: rgba(61, 214, 198, 0.35);
+          border-radius: 999px;
         }
       `}</style>
     </div>
