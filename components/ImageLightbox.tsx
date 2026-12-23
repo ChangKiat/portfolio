@@ -1,4 +1,5 @@
 import React, { useEffect, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import { InterestImage } from '../types';
 
 interface ImageLightboxProps {
@@ -44,7 +45,8 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
   const current = images[index];
   if (!current) return null;
 
-  return (
+  // Rendered on <body> so it covers the fixed nav and chat button.
+  return createPortal(
     <div
       className="fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4 md:p-10"
       onClick={onClose}
@@ -112,7 +114,8 @@ const ImageLightbox: React.FC<ImageLightboxProps> = ({
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
