@@ -4,6 +4,10 @@ Interactive portfolio for Chang Kiat, a Senior Software Engineer. Built with Rea
 
 ## Features
 
+- Contour-map hero that rises under the cursor; click to raise a peak
+- Terminal visitors can type into (`help`, `work`, `open 5`, `ask ...`)
+- Skills explorer linking each technology to the jobs, projects and certificates that used it
+- Career route: pick a camp to see that role
 - Single-page portfolio: hero, about, skills, experience, certifications, projects, interests, contact
 - Floating AI chat assistant (Gemini) grounded in real career data
 - Dark theme with teal accent
@@ -43,9 +47,13 @@ npm run build
 npm run preview
 ```
 
+## Editing content
+
+Jobs, projects, certificates and map pins all live in `data.ts`. The terminal, skills explorer, career route and project filters read from it. The AI assistant has its own copy of the facts in `services/gemini.ts`, so update both.
+
 ## Project screenshots
 
-Project cards use cover images under `public/images/`. To swap in real screenshots, replace these files (keep the same names, or update paths in `components/Projects.tsx`):
+Project cards use cover images under `public/images/`. To swap in real screenshots, replace these files (keep the same names, or update paths in `data.ts`):
 
 | File | Project |
 |------|---------|
@@ -60,8 +68,8 @@ Project cards use cover images under `public/images/`. To swap in real screensho
 
 - React 19 + TypeScript
 - Vite 6
-- Tailwind CSS (CDN)
-- Recharts (skills radar)
+- Tailwind CSS 4 (compiled by Vite)
+- Leaflet (adventures map)
 - `@google/genai` (AI persona)
 
 ## Contact

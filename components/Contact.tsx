@@ -1,11 +1,25 @@
-import React from 'react';
+import React, { useState } from 'react';
+
+const EMAIL = 'changkiat1995@gmail.com';
 
 const Contact: React.FC = () => {
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopyState('copied');
+    } catch {
+      setCopyState('failed');
+    }
+    window.setTimeout(() => setCopyState('idle'), 2500);
+  };
+
   const links = [
     {
       label: 'Email Me',
-      value: 'changkiat1995@gmail.com',
-      href: 'mailto:changkiat1995@gmail.com',
+      value: EMAIL,
+      href: `mailto:${EMAIL}`,
       hoverClass: 'group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)]',
       textHover: 'group-hover:text-[var(--accent)]',
       icon: (
@@ -70,16 +84,26 @@ const Contact: React.FC = () => {
         <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[var(--accent)]/15 blur-3xl rounded-full"></div>
 
         <div className="max-w-3xl mx-auto text-center mb-12">
-          <h2 className="text-4xl font-bold mb-6 gradient-text">Let's build something great together.</h2>
+          <h2 className="section-title mb-6">Let's build something great together.</h2>
           <p className="text-[var(--muted)] text-lg leading-relaxed">
             Whether you have a question or just want to say hi, reach out through email or any of the channels below.
           </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
           <a
-            href="mailto:changkiat1995@gmail.com"
-            className="inline-flex mt-8 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg)] px-8 py-3 rounded-lg font-semibold transition-all shadow-lg shadow-[var(--accent)]/20"
+            href={`mailto:${EMAIL}`}
+            className="inline-flex bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg)] px-8 py-3 rounded-lg font-semibold transition-all shadow-lg shadow-[var(--accent)]/20"
           >
             Email Chang Kiat
           </a>
+          <button
+            type="button"
+            onClick={copyEmail}
+            aria-live="polite"
+            className="min-w-[11rem] px-8 py-3 rounded-lg font-semibold border border-slate-600 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            {copyState === 'copied' ? 'Address copied' : copyState === 'failed' ? EMAIL : 'Copy address'}
+          </button>
+          </div>
         </div>
 
         <div className="max-w-3xl mx-auto grid sm:grid-cols-2 gap-6">

@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+:root {
+  --bg: #0b0f14;
+  --surface: #121820;
+  --text: #e8eef4;
+  --muted: #9aa8b8;
+  --accent: #3dd6c6;
+  --accent-hover: #5ee0d2;
+  --accent-dim: #2a9d90;
+  --summit: #f5a623;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+  section[id],
+  [data-scroll-target] {
+    scroll-margin-top: 5.5rem;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(18, 24, 32, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(61, 214, 198, 0.1);
+  }
+  .section-title {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .ken-burns {
+    animation: kenBurns 4s ease-out forwards;
+  }
+  .project-flash {
+    animation: projectFlash 1.8s ease-out;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes kenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes projectFlash {
+  0%, 60% { box-shadow: 0 0 0 2px var(--summit); }
+  100% { box-shadow: 0 0 0 2px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

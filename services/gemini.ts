@@ -34,9 +34,9 @@ Be concise and conversational. Never invent employers, projects, or certificatio
 `;
 
 export const getGeminiChatResponse = async (history: {role: string, parts: any[]}[], userMessage: string) => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
-  
   try {
+    // Throws when no key is configured, so keep it inside the try.
+    const ai = new GoogleGenAI({ apiKey: process.env.API_KEY || '' });
     const response = await ai.models.generateContent({
       model: 'gemini-3-flash-preview',
       contents: [

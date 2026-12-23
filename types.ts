@@ -6,13 +6,7 @@ export interface Project {
   tags: string[];
   imageUrl: string;
   link?: string;
-  githubUrl?:string;
-}
-
-export interface Skill {
-  name: string;
-  level: number;
-  category: 'Frontend' | 'Backend' | 'Design' | 'Others';
+  githubUrl?: string;
 }
 
 export interface ChatMessage {
@@ -26,6 +20,7 @@ export interface Experience {
   role: string;
   period: string;
   description: string;
+  tags: string[];
   achievements: string[];
 }
 
@@ -33,6 +28,7 @@ export interface Certification {
   name: string;
   issuer: string;
   date: string;
+  tags: string[];
   verifyUrl?: string;
 }
 
