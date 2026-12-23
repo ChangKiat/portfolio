@@ -1,6 +1,6 @@
 # Chang Kiat — Personal Portfolio
 
-Interactive portfolio for Chang Kiat, a Senior Software Engineer. Built with React, Vite, TypeScript, and a Gemini-powered AI assistant that can answer questions about experience, projects, and skills.
+Interactive portfolio for Chang Kiat, a Senior Software Engineer. Built with React, Vite, TypeScript, and an AI assistant that can answer questions about experience, projects, and skills.
 
 ## Features
 
@@ -9,7 +9,7 @@ Interactive portfolio for Chang Kiat, a Senior Software Engineer. Built with Rea
 - Skills explorer linking each technology to the jobs, projects and certificates that used it
 - Career route: pick a camp to see that role
 - Single-page portfolio: hero, about, skills, experience, certifications, projects, interests, contact
-- Floating AI chat assistant (Gemini) grounded in real career data
+- Floating AI chat assistant grounded in real career data
 - Dark theme with teal accent
 
 ## Prerequisites

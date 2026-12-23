@@ -46,7 +46,7 @@ const App: React.FC = () => {
       </main>
 
       <footer className="py-12 text-center text-[var(--muted)] border-t border-slate-900 mt-20">
-        <p>© {new Date().getFullYear()} Chang Kiat. Built with React & Gemini AI.</p>
+        <p>© {new Date().getFullYear()} Chang Kiat. Built with React & AI.</p>
       </footer>
 
       {/* Persistent AI Assistant */}

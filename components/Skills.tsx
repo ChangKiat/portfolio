@@ -7,7 +7,7 @@ const groups = [
   { name: 'Backend', level: 90, tools: ['Java', 'Go', 'Spring', 'gRPC'] },
   { name: 'Databases', level: 85, tools: ['SQL', 'Stored procedures', 'Supabase'] },
   { name: 'Soft skills', level: 85, tools: ['Agile delivery', 'Client support'] },
-  { name: 'GenAI', level: 65, tools: ['Gemini', 'LangChain', 'RAG'] },
+  { name: 'GenAI', level: 65, tools: ['Generative AI', 'LangChain', 'RAG'] },
   { name: 'DevOps', level: 70, tools: ['AWS', 'Git'] },
   { name: 'Frontend', level: 70, tools: ['React', 'TypeScript', 'Next.js'] },
 ];

@@ -4,7 +4,7 @@ import { SHOW_PROJECT_EVENT, askAssistant } from '../lib/actions';
 
 const FILTERS: { label: string; tags: string[] | null }[] = [
   { label: 'All', tags: null },
-  { label: 'AI', tags: ['Gemini', 'RAG'] },
+  { label: 'AI', tags: ['Generative AI', 'RAG'] },
   { label: 'Web', tags: ['Vite', 'Next.js', 'React'] },
   { label: 'Backend', tags: ['gRPC', 'Express', 'Python'] },
 ];
