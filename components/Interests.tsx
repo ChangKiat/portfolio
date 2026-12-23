@@ -1,8 +1,10 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { InterestImage } from '../types';
 import InterestCarousel from './InterestCarousel';
 import ImageLightbox from './ImageLightbox';
-import AdventuresMap, { ADVENTURE_PINS } from './AdventuresMap';
+import { ADVENTURE_PINS } from '../data';
+
+const AdventuresMap = lazy(() => import('./AdventuresMap'));
 
 const YOUTUBE_ID = 'TWHy8Iw6aiI';
 const YOUTUBE_LIST = 'LRYRlsrP46SwUbRl11Bt6w1V2UJYyQ_mZRyPF';
@@ -27,18 +29,20 @@ const Interests: React.FC = () => {
 
   return (
     <section id="interests" className="py-24">
-      <div className="text-center mb-12">
-        <h2 className="text-3xl font-bold mb-4 gradient-text">Beyond the Code</h2>
-        <p className="text-[var(--muted)] max-w-xl mx-auto">
+      <div className="mb-12">
+        <h2 className="section-title mb-4">Beyond the Code</h2>
+        <p className="text-[var(--muted)] max-w-xl">
           Adventures on the map, music for deep work, and things I make with my hands.
         </p>
       </div>
 
-      <AdventuresMap
-        onOpenLightbox={(index) =>
-          setLightbox({ images: adventureGallery, index, title: 'Adventures' })
-        }
-      />
+      <Suspense fallback={<div className="h-[560px] mb-14 rounded-3xl bg-[var(--surface)]" />}>
+        <AdventuresMap
+          onOpenLightbox={(index) =>
+            setLightbox({ images: adventureGallery, index, title: 'Adventures' })
+          }
+        />
+      </Suspense>
 
       <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10">
         {/* Music — wider */}

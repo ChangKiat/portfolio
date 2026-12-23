@@ -1,39 +1,12 @@
 import React from 'react';
-import { Certification } from '../types';
-
-const certs: Certification[] = [
-  {
-    name: 'AWS Certified AI Practitioner Early Adopter',
-    issuer: 'Amazon Web Services',
-    date: 'Jan 2025',
-    verifyUrl: 'https://www.credly.com/badges/52555f02-7cc7-4f83-9b6c-1359b6e24f19/linked_in_profile'
-  },
-  {
-    name: 'AWS Certified Cloud Practitioner',
-    issuer: 'Amazon Web Services',
-    date: 'Jul 2024',
-    verifyUrl: 'https://www.credly.com/badges/d5a74850-46a9-4ab0-98cc-b3b7b3dce290/linked_in_profile'
-  },
-  {
-    name: 'Guidewire Certified Associate - InsuranceSuite Developer - Elysian',
-    issuer: 'Guidewire',
-    date: 'Oct 2024',
-    verifyUrl: 'https://education.guidewire.com/lmt/lmtlogin.prHome?site=guidewire#certification-checker'
-  },
-  {
-    name: 'Guidewire Certified Specialist - PolicyCenter Configuration - Elysian',
-    issuer: 'Guidewire',
-    date: 'Nov 2023',
-    verifyUrl: 'https://education.guidewire.com/lmt/lmtlogin.prHome?site=guidewire#certification-checker'
-  }
-];
+import { certs } from '../data';
 
 const Certifications: React.FC = () => {
   return (
     <section id="certifications" className="py-24">
       <div className="flex flex-col md:flex-row items-center justify-between mb-12 gap-6">
         <div>
-          <h2 className="text-3xl font-bold mb-4 gradient-text">Certifications</h2>
+          <h2 className="section-title mb-4">Certifications</h2>
           <p className="text-[var(--muted)]">Recognized credentials validating my technical expertise and commitment to learning.</p>
         </div>
         <div className="flex gap-4">

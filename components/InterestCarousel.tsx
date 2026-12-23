@@ -52,6 +52,7 @@ const InterestCarousel: React.FC<InterestCarouselProps> = ({ images, title, onOp
         >
           <img
             src={img.url}
+            loading="lazy"
             alt={`${title} — ${img.caption || `photo ${i + 1}`}`}
             className={`w-full h-full object-cover ${i === index ? 'ken-burns' : ''}`}
           />

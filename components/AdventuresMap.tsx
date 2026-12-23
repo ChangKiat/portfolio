@@ -2,18 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { AdventureKind, AdventurePin } from '../types';
+import { ADVENTURE_PINS } from '../data';
 import 'leaflet/dist/leaflet.css';
-
-export const ADVENTURE_PINS: AdventurePin[] = [
-  { id: 'china', lat: 39.90, lng: 116.40, caption: 'China', url: '/images/china.jpg', kind: 'travel' },
-  { id: 'poland', lat: 52.23, lng: 21.01, caption: 'Poland', url: '/images/poland.jpg', kind: 'travel' },
-  { id: 'nz', lat: -45.03, lng: 168.66, caption: 'New Zealand', url: '/images/newzeland.jpg', kind: 'travel' },
-  { id: 'malaysia', lat: 3.14, lng: 101.69, caption: 'Malaysia', url: '/images/my.jpg', kind: 'travel' },
-  { id: 'genting', lat: 3.42, lng: 101.79, caption: 'Genting', url: '/images/genting.jpeg', kind: 'sport' },
-  { id: 'snow', lat: -43.60, lng: 170.14, caption: 'Snow mountain', url: '/images/snowMoutain.jpg', kind: 'sport' },
-  { id: 'ranjani', lat: -8.41, lng: 116.47, caption: 'Ranjani', url: '/images/ranjani.jpeg', kind: 'sport' },
-  { id: 'kk', lat: 5.98, lng: 116.07, caption: 'Kota Kinabalu', url: '/images/kk.jpeg', kind: 'sport' },
-];
 
 type Filter = 'all' | AdventureKind;
 
@@ -141,7 +131,7 @@ const AdventuresMap: React.FC<AdventuresMapProps> = ({ onOpenLightbox }) => {
           center={[20, 100]}
           zoom={3}
           className="h-full w-full"
-          scrollWheelZoom
+          scrollWheelZoom={false}
           worldCopyJump
         >
           <TileLayer

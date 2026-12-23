@@ -1,117 +1,156 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { experiences } from '../data';
+import { OPEN_JOB_EVENT, askAssistant } from '../lib/actions';
 
-import React from 'react';
-import { Experience as ExperienceType } from '../types';
+const W = 1000;
+const H = 280;
+const startYear = (period: string) => Number(period.slice(0, 4));
+const first = startYear(experiences[experiences.length - 1].period);
+const latest = startYear(experiences[0].period);
 
-const experiences: ExperienceType[] = [
-    {
-    company: 'InsiteMy Sdn Bhd',
-    role: 'Senior Consultant',
-    period: '2025 - Present',
-    description: 'Worked in an E-Invoice company serving banking clients, focusing on developing new features, database stored procedures, bug fixes, and modernizing legacy systems into a centralized E-Invoice platform.',
-    achievements: [
-      'Implemented scheduled email automation for AP and selected AR workflows, improving billing communication and operational efficiency',
-      'Revamped legacy reconciliation reports into the E-Invoice system, transforming it into a centralized application with expanded functionality.',
-      'Refactored legacy JSP-based code into a cleaner FE–BE method-call structure and introduced GitHub with SQL version control, significantly improving maintainability and debugging efficiency.'
-    ]
-    },
-    {
-    company: 'Sollers Consulting Sdn Bhd',
-    role: 'Senior Software Engineer',
-    period: '2023 - 2024',
-    description: 'Worked on Policy Center cloud migration and new market implementation, while contributing to a React-based frontend project to meet regional and partner requirements.',
-    achievements: [
-      'Successfully contributed to upgrading Policy Center from on-premise to Cloud and building a new solution tailored for the Australian market.',
-      'Enhanced a ReactJS template project by adapting partner libraries, identifying limitations, and implementing effective workarounds.',
-      'Actively supported Agile delivery through code reviews, documentation, and facilitation of sprint ceremonies, ensuring high code quality and team alignment.'
-    ]
-    },
-    {
-    company: 'Hicloud Technologies Sdn Bhd',
-    role: 'Full Stack Developer',
-    period: '2022 - 2023',
-    description: 'Contributed to Enterprise Communication and Healthcare Systems, developing backend APIs using Go and maintaining cloud-based applications on AWS.',
-    achievements: [
-      'Developed multiple Go-based APIs for server communication, leveraging AWS services such as SQS and cache databases.',
-      'Built and maintained healthcare system features for data display, invoicing, reporting, and prescription management.',
-      'Researched AWS services and resolved critical system bugs, improving overall system stability and performance.'
-    ]
-  },
-  {
-    company: 'RenalTeam Dialysis Sdn.Bhd',
-    role: 'Software Engineer',
-    period: '2021 - 2022',
-    description: 'Worked on Hemodialysis Monitoring and Data Systems, enabling real-time data collection, invoicing, reporting, and cloud synchronization using AWS and API integrations.',
-    achievements: [
-      'Deployed and maintained systems on AWS (EC2 and databases) across sprints, ensuring stable and timely releases.',
-      'Built and supported APIs to collect hemodialysis data from Raspberry Pi (Node-RED) and sync local data to the central cloud system.',
-      'Provided end-to-end client support, including device installation, bug fixes, and feature enhancements for both local and cloud environments.'
-    ]
-  },
-  {
-    company: 'Hytech Consulting Management Sdn Bhd',
-    role: 'Software Engineer',
-    period: '2020 - 2021',
-    description: 'Contributed to Fintech Monitoring and Trading Deposit Systems, enhancing admin monitoring features, system configuration, and third-party integrations.',
-    achievements: [
-      'Implemented multi-language support using LocaleResolver, improving system accessibility and user reach.',
-      'Integrated third-party deposit services via HTTP POST APIs, enabling secure and seamless transaction processing.',
-      'Resolved system issues and collaborated with external partners to ensure stable operations and timely feature delivery.'
-    ]
-  },
-  {
-    company: 'MYETRADE SDN BHD',
-    role: 'Java Developer',
-    period: '2017 - 2020',
-    description: 'Developed and supported Bus Operating and Terminal Systems, delivering ticketing, scheduling, and platform management solutions using Java and Spring.',
-    achievements: [
-      'Built and enhanced core ticketing and bus scheduling features, improving daily operations and system stability.',
-      'Optimized database performance and automated workflows using Cronjobs and email notifications.',
-      'Integrated APIs and third-party services, including Google Cloud Printing, to streamline counter staff operations.'
-    ]
-  }
-];
+// Horizontal position is the real start year. Height only shows order, it isn't a score.
+const camps = experiences.map((e, i) => ({
+  x: 50 + ((startYear(e.period) - first) / (latest - first)) * 890,
+  y: 45 + (i / (experiences.length - 1)) * 180,
+  year: startYear(e.period),
+}));
+
+const route = [...camps].reverse();
+const ridge = route.reduce((d, p, i) => {
+  if (i === 0) return `M0,${H - 20} Q20,${p.y + 6} ${p.x},${p.y}`;
+  const prev = route[i - 1];
+  const w = p.x - prev.x;
+  // Dip slightly after each camp before climbing to the next.
+  return `${d} C${prev.x + w * 0.4},${prev.y + 16} ${p.x - w * 0.4},${p.y + 14} ${p.x},${p.y}`;
+}, '') + ` Q${W - 20},${camps[0].y + 4} ${W},${camps[0].y + 26}`;
 
 const Experience: React.FC = () => {
+  const [open, setOpen] = useState<number | null>(0);
+  const [reached, setReached] = useState(0);
+  // Jumps from other sections skip the accordion animation so the scroll target doesn't move.
+  const [jumped, setJumped] = useState(false);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  const select = (i: number, jump = false) => {
+    setJumped(jump);
+    setOpen(i);
+    setReached(i);
+  };
+
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const i = (e as CustomEvent<number>).detail;
+      select(i, true);
+      requestAnimationFrame(() => requestAnimationFrame(() => listRef.current?.children[i]?.scrollIntoView()));
+    };
+    window.addEventListener(OPEN_JOB_EVENT, onOpen);
+    return () => window.removeEventListener(OPEN_JOB_EVENT, onOpen);
+  }, []);
+
   return (
     <section id="experience" className="py-24">
-      <div className="mb-16">
-        <h2 className="text-3xl font-bold mb-4 gradient-text">Career Path</h2>
-        <p className="text-[var(--muted)] max-w-2xl">A timeline of my professional journey building and modernizing enterprise systems.</p>
-      </div>
+      <h2 className="section-title mb-4">Career path</h2>
+      <p className="text-[var(--muted)] text-lg max-w-xl mb-10">
+        Six camps since 2017. Pick one to see what I worked on there.
+      </p>
 
-      <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-[var(--accent)] before:via-[var(--accent-dim)] before:to-transparent">
-        {experiences.map((exp, index) => (
-          <div key={index} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-            {/* Icon/Dot */}
-            <div className="flex items-center justify-center w-10 h-10 rounded-full border border-slate-700 bg-[var(--surface)] text-[var(--accent)] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-[var(--bg)] group-hover:border-[var(--accent)] z-10">
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 00-1-1H6zm3 3V3h2v2H9zM4 6h12v10H4V6z" clipRule="evenodd" />
-              </svg>
-            </div>
-            {/* Card */}
-            <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] glass p-6 rounded-2xl shadow-xl hover:border-[var(--accent)]/40 transition-all duration-300">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-100">{exp.role}</h3>
-                  <p className="text-[var(--accent)] font-medium">{exp.company}</p>
-                </div>
-                <time className="text-sm font-mono text-slate-500 bg-[var(--bg)]/50 px-3 py-1 rounded-full border border-slate-800">
-                  {exp.period}
-                </time>
-              </div>
-              <p className="text-[var(--muted)] text-sm mb-4 leading-relaxed">{exp.description}</p>
-              <ul className="space-y-2">
-                {exp.achievements.map((ach, i) => (
-                  <li key={i} className="flex items-start gap-2 text-xs text-[var(--muted)]">
-                    <span className="text-[var(--accent)] mt-1">▹</span>
-                    <span>{ach}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+      <div className="relative h-52 md:h-72 mb-8">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" className="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="strata" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#3dd6c6" stopOpacity="0.14" />
+              <stop offset="1" stopColor="#3dd6c6" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d={`${ridge} V${H} H0 Z`} fill="url(#strata)" />
+          {[0.84, 0.68, 0.52, 0.36, 0.2].map((s) => (
+            <path key={s} d={ridge} transform={`translate(0 ${H * (1 - s)}) scale(1 ${s})`} fill="none" stroke="#3dd6c6" strokeOpacity={0.05 + s * 0.2} vectorEffect="non-scaling-stroke" />
+          ))}
+          <path d={ridge} fill="none" stroke="#33485a" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+        </svg>
+        <svg
+          viewBox={`0 0 ${W} ${H}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full transition-[clip-path] duration-700 ease-out"
+          style={{ clipPath: `inset(0 ${100 - camps[reached].x / 10}% 0 0)` }}
+        >
+          <path d={ridge} fill="none" stroke="var(--summit)" strokeWidth={3} vectorEffect="non-scaling-stroke" />
+        </svg>
+        {camps.map((c, i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => select(i)}
+            aria-label={`${experiences[i].company}, ${experiences[i].period}`}
+            aria-pressed={reached === i}
+            className="group absolute w-9 md:w-14 h-16 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center"
+            style={{ left: `${c.x / 10}%`, top: `${(c.y / H) * 100}%` }}
+          >
+            <span
+              className={`block rounded-full border-2 transition-all duration-300 ${
+                reached === i
+                  ? 'w-5 h-5 bg-[var(--summit)] border-[var(--bg)] ring-2 ring-[var(--summit)]'
+                  : 'w-3.5 h-3.5 bg-[var(--bg)] border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:scale-125'
+              }`}
+            />
+            <span className={`absolute top-full -mt-3 text-xs md:text-sm tabular-nums ${reached === i ? 'text-[var(--summit)] font-semibold' : 'text-[var(--muted)]'}`}>
+              {c.year}
+            </span>
+          </button>
         ))}
       </div>
+
+      <ol ref={listRef} className="border-t border-slate-800">
+        {experiences.map((exp, i) => {
+          const isOpen = open === i;
+          return (
+            <li key={exp.company} data-scroll-target className="border-b border-slate-800">
+              <h3>
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`job-${i}`}
+                  onClick={() => {
+                    if (!isOpen) return select(i);
+                    setJumped(false);
+                    setOpen(null);
+                  }}
+                  className="group w-full text-left py-5 grid grid-cols-[1fr_auto] md:grid-cols-[9rem_1fr_auto] items-baseline gap-x-6 gap-y-1"
+                >
+                  <span className="col-span-2 md:col-span-1 text-sm text-[var(--muted)] tabular-nums">{exp.period}</span>
+                  <span>
+                    <span className={`text-xl font-semibold transition-colors group-hover:text-[var(--accent)] ${isOpen ? 'text-[var(--summit)]' : ''}`}>{exp.company}</span>
+                    <span className="block text-[var(--muted)] font-normal">{exp.role}</span>
+                  </span>
+                  <span aria-hidden="true" className={`text-2xl font-light text-[var(--muted)] transition-transform duration-300 ${isOpen ? 'rotate-45' : ''}`}>+</span>
+                </button>
+              </h3>
+              <div
+                id={`job-${i}`}
+                inert={!isOpen}
+                className={`grid ${jumped ? '' : 'transition-[grid-template-rows] duration-300'} ${isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+              >
+                <div className="overflow-hidden md:pl-[10.5rem]">
+                  <div className="pb-8 max-w-2xl">
+                    <p className="text-slate-300 leading-relaxed mb-4">{exp.description}</p>
+                    <ul className="list-disc pl-5 space-y-2 text-[var(--muted)] marker:text-[var(--accent)]">
+                      {exp.achievements.map((a) => <li key={a}>{a}</li>)}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => askAssistant(`Tell me more about Chang Kiat's work at ${exp.company}.`)}
+                      className="mt-5 text-sm font-semibold text-[var(--accent)] hover:text-[var(--accent-hover)] underline underline-offset-4 decoration-[var(--accent)]/40"
+                    >
+                      Ask my AI twin about this job
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 };
